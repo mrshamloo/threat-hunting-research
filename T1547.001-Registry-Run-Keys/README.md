@@ -3,8 +3,11 @@ Threat Hunting Research
 ## T1547.001 – Registry Run Keys / Startup Folder
 
 **Researcher:** Alireza Shamloo 
+
 **Email:** a.shamloo1414@gmail.com
+
 **Linkedin:** alireza-shamloo
+
 **Focus:** Threat Hunting | Windows Persistence | Detection Engineering  
 **Platform:** Windows Server / Sysmon  
 **MITRE ATT&CK:** T1547.001  

